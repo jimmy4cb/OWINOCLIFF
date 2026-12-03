@@ -1,51 +1,68 @@
 
 import { useState } from 'react';
+import { NavLink, Link } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 
 const links = [
-  'Home',
-  'About',
-  'Skills',
-  'Projects',
-  'AI journey',
-  'Experience',
-  'Education',
-  'GitHub',
-  'Contact'
+  { label: 'Home', path: '/' },
+  { label: 'About Me', path: '/about' },
+  { label: 'Education', path: '/education' },
+  { label: 'Learning Journey', path: '/learning-journey' },
+  { label: 'Projects', path: '/projects' },
+  { label: 'Contact', path: '/contact' },
 ];
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
+function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <nav className="navbar">
-      <a href="#home" className="logo">
-        CLIFF<span>OWINO.</span>
-      </a>
+    <header className="navbar">
+      <nav className="navbar-container">
 
-      <div className={`nav-links ${open ? 'active' : ''}`}>
-        {links.map((link) => (
-          <a
-            key={link}
-            href={`#${link.toLowerCase().replace(' ', '-')}`}
-            onClick={() => setOpen(false)}
-          >
-            {link}
-          </a>
-        ))}
-      </div>
+        <Link
+          to="/"
+          className="navbar-logo"
+          onClick={() => setMenuOpen(false)}
+        >
+          CLIFFOWINO<span>.</span>
+        </Link>
 
-      <a href="#contact" className="nav-contact">
-        Let's talk <ArrowUpRight size={16} />
-      </a>
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
 
-      <button
-        className="menu-toggle"
-        onClick={() => setOpen(!open)}
-        aria-label="Toggle navigation"
-      >
-        {open ? <X /> : <Menu />}
-      </button>
-    </nav>
+        <div className={`navbar-links ${menuOpen ? 'active' : ''}`}>
+          {links.map((link) => (
+            <NavLink
+              key={link.path}
+              to={link.path}
+              end={link.path === '/'}
+              className={({ isActive }) =>
+                isActive ? 'nav-link active' : 'nav-link'
+              }
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </div>
+
+        <Link
+          to="/contact"
+          className="navbar-connect"
+          onClick={() => setMenuOpen(false)}
+        >
+          Let's Connect <ArrowUpRight size={17} />
+        </Link>
+
+      </nav>
+    </header>
   );
 }
+
+export default Navbar;
