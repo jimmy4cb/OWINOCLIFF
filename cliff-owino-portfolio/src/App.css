@@ -1262,3 +1262,237 @@ button:focus-visible {
     flex-direction: column;
   }
 }
+
+/* =========================================
+   CONTACT EMAIL FORM
+========================================= */
+
+.contact-label {
+  display: inline-block;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.contact-intro {
+  color: #d0e4fa;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 5px;
+}
+
+.contact-form-card {
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 12px 35px rgba(0,0,0,.2);
+  transition: border-color .3s ease, transform .3s ease;
+}
+
+.contact-form-card:hover {
+  border-color: rgba(0,217,255,.45);
+  transform: translateY(-4px);
+}
+
+.contact-form-heading {
+  margin-bottom: 25px;
+}
+
+.contact-form-heading > svg {
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+
+.contact-form-heading h3 {
+  font-family: var(--heading);
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.contact-form-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.contact-form label {
+  color: #dcecff;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 7px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 15px;
+  color: var(--text);
+  background: rgba(2,8,23,.7);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  font-family: var(--body);
+  font-size: 13px;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #7188a5;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(0,217,255,.08);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.contact-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  margin-top: 12px;
+  padding: 14px 22px;
+  color: white;
+  background: linear-gradient(135deg, #087cff, #00aeea);
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.contact-submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,124,255,.25);
+}
+
+.contact-submit-btn svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .contact-form-card {
+    padding: 21px;
+  }
+
+  .contact-submit-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   EDUCATION JOURNEY STORY
+========================================= */
+
+.education-story {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  margin-top: 30px;
+  padding: 30px;
+  position: relative;
+  overflow: visible;
+  background: linear-gradient(
+    135deg,
+    rgba(8, 124, 255, 0.10),
+    rgba(0, 217, 255, 0.04)
+  );
+  border: 1px solid rgba(0, 217, 255, 0.22);
+  border-radius: 18px;
+  transition: border-color .3s ease, transform .3s ease;
+}
+
+.education-story:hover {
+  border-color: var(--cyan);
+  transform: translateY(-5px);
+}
+
+.education-story-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  color: var(--cyan);
+  background: rgba(0, 217, 255, 0.09);
+  border: 1px solid rgba(0, 217, 255, 0.18);
+  border-radius: 14px;
+}
+
+.education-story-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.education-story-content > span {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.education-story-content h2 {
+  margin-bottom: 20px;
+  color: var(--text);
+  font-family: var(--heading);
+  font-size: 25px;
+}
+
+.education-story-content p {
+  margin-bottom: 15px;
+  color: #b5c8df;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.education-story-content strong {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.education-story-content .education-story-ending {
+  margin-top: 20px;
+  margin-bottom: 0;
+  padding: 15px 18px;
+  color: #d0e4fa;
+  background: rgba(0, 217, 255, 0.06);
+  border-left: 3px solid var(--cyan);
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .education-story {
+    flex-direction: column;
+    gap: 17px;
+    padding: 21px;
+  }
+
+  .education-story-content h2 {
+    font-size: 22px;
+  }
+
+  .education-story-content p {
+    font-size: 13px;
+  }
+}
