@@ -59,7 +59,7 @@ function Home() {
 
         <div className="hero-image-wrapper">
           <img
-            src="/cliff-owino.jpg"
+            src="/cliff-owino-bw.jpg"
             alt="Cliff Owino"
             className="hero-image"
           />
