@@ -1496,3 +1496,28 @@ button:focus-visible {
     font-size: 13px;
   }
 }
+
+/* GITHUB PROFILE LINK */
+.github-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  color: var(--text);
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 12px;
+  transition: .3s ease;
+}
+
+.github-profile-link svg:first-child {
+  color: var(--cyan);
+}
+
+.github-profile-link:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: rgba(0,217,255,.08);
+  transform: translateY(-4px);
+}
